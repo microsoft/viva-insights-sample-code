@@ -86,7 +86,7 @@
 - slug: viva-insights-causal-analysis
   name: Person Query causal analysis
   badge: Optional add-on
-  summary: Check whether an exposure and an outcome in a Person Query support within-person analysis, then run design-first diagnostics.
+  summary: Start with preliminary causal diagnostics for two Person Query measures, or request a plan for advanced causal estimation.
   card_note: Installs alongside Viva Insights analysis.
   requires: viva-insights-analysis
   source: https://github.com/microsoft/viva-insights-sample-code/tree/main/frontier-analytics/skills/viva-insights-causal-analysis
@@ -103,16 +103,17 @@
       text: >-
         In GitHub Copilot CLI, run `/skills reload` and then `/skills info viva-insights-causal-analysis`.
         For another agent, change `--agent` in the install commands and restart the agent.
-  prompt: Assess whether my Person Query and quarterly outcome can support within-person analysis before running models.
-  prompt_note: Add the exposure and outcome you have in mind, how often the outcome is measured, and whether you prefer R or Python.
+  prompt: Use viva-insights-causal-analysis for preliminary causal diagnostics. Is meeting time associated with after-hours work the following week? Check which of M1, M2, M3 and P1 apply, assess selection where possible and explain whether further analysis is warranted. Stop before advanced estimation.
+  prompt_note: Substitute your measures and time windows. For advanced methods, ask for a design plan. Name the Copilot Causal Toolkit only if you want its specific Copilot usage workflow.
   questions:
     - Is my outcome measured often enough to support a within-person comparison?
     - Does higher Copilot usage go with a change in a collaboration metric for the same people over time?
     - Does the relationship survive prior-outcome adjustment, timing placebos and sensitivity checks?
+    - Would a causal forest help assess differences across roles, and what evidence would we need?
   outputs:
     - A readiness assessment that states whether the data can support the question and what is missing, without fitting models.
     - After a supported analysis, reproducible scripts, audit and results records, and a self-contained HTML report.
-    - Model-labelled results with visible caveats and plain-language definitions.
+    - For advanced requests, a design plan for approval covering assumptions, data requirements and how to estimate average or subgroup effects.
 
 - slug: viva-insights-process-analysis
   name: Business-process collaboration

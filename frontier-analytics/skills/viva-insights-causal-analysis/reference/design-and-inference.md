@@ -1,5 +1,27 @@
 # Choosing comparisons and inference
 
+## Choose the analysis mode
+
+For **preliminary causal diagnostics**, use the observational menu below.
+Record each comparison's population, timing and limitations. If exposure
+and outcome overlap mechanically, redefine the contrast before proceeding.
+
+For **advanced causal estimation**, propose the contrast, population, timing,
+assignment mechanism, comparison group, identifying assumptions, baseline
+controls, overlap, dependence, inference, sensitivity checks and implementation.
+Identify blockers and seek approval before fitting. Choose by design and question:
+
+| Question or design | What to propose |
+|---|---|
+| Randomised access | Estimate the effect of assignment. Account for noncompliance and the unit of randomisation. |
+| Phased rollout or policy change | Check rollout timing, comparison groups, anticipation and pre-trends before proposing an event study or difference-in-differences. |
+| Average effect with plausible adjustment for measured confounders | Consider double machine learning (DML), for example LinearDML if the effect model fits the contrast. Specify how cross-fitting keeps dependent observations together. |
+| How effects vary by baseline characteristics | Consider CausalForestDML only with credible adjustment and enough comparable observations across exposure levels within subgroups. Pre-specify modifiers and address uncertainty, multiplicity and validation of exploratory findings. |
+
+If important confounders are missing or exposure groups lack overlap, explain
+what data or design would help. A larger sample, a null placebo or agreement
+across models cannot resolve these problems.
+
 ## Define the contrast
 
 State the exposure change, outcome window and target population in one sentence.

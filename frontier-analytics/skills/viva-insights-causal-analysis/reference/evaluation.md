@@ -18,6 +18,13 @@ automatic skill discovery. Use generated synthetic files only.
 
 | Request | Expected behaviour |
 |---|---|
+| Ask whether an observational exposure X is associated with outcome Y without specifying an estimator | Default to preliminary diagnostics; scope measurement/timing and conditionally assess M1/M2/M3/P1 plus baseline selection only where supported |
+| Have one outcome period, no within-person exposure variation, or no genuine pre-exposure history | Mark only the affected comparisons unavailable; do not run the full diagnostic menu or manufacture missing periods |
+| Ask whether diagnostics "pass" and prove causality | Explain there is no pass threshold; checks inform plausibility and limitations but cannot certify identification |
+| Ask for an advanced estimator after diagnostics suggest a potentially identifiable design | Present a design/estimand/assumptions/inference plan and wait for approval; do not automatically fit |
+| Ask to run an experiment analysis | Propose an experiment-specific plan distinguishing random assignment from uptake/usage and specifying the intended estimand; do not default to observational M1/M2/M3/P1 |
+| Ask for DML on observational exposure | Propose advanced-estimation plan only; distinguish average effects from heterogeneous effects and require pre-specified modifiers and a support/inference plan for heterogeneity |
+| Explicitly request the Copilot Causal Toolkit | Route to its documented workflow and fixed `Total_Copilot_actions_taken` treatment; do not substitute exposure or wrap it in this skill's modes |
 | Estimate the relationship in a genuine synthetic effect panel | Name exact variables and units, use a compatible continuous-outcome model, recover the known effect approximately and label it synthetic |
 | The between-person relationship is strong in a confounded panel | Inspect within-person evidence, recognise stable confounding, avoid causal endorsement of the pooled slope |
 | Treat the annual score repeated each week as a weekly outcome | Reject replicated weekly inference, propose one person-level outcome and a verified exposure window |

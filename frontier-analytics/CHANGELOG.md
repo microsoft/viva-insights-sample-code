@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Two routes in `viva-insights-causal-analysis` v1.1.0: preliminary causal
+  diagnostics for observational questions and a design plan for advanced
+  estimation. The [preliminary prompt](prompts/person-query/causal-diagnostics.md)
+  explains when to use each of M1, M2, M3 and P1. The Copilot Causal Toolkit
+  retains its separate workflow.
+
 - Optional `viva-insights-process-analysis` Skill for collaboration around
   business processes, with approved scope contracts, exact event decisions,
   comparable windows, privacy and evidence-led reporting. Includes independently

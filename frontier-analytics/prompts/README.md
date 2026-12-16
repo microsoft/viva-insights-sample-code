@@ -46,7 +46,7 @@ A prompt card is a structured document that contains:
 |---|---|
 | [Employee Wellbeing and Workload Signals](person-query/employee-wellbeing.md) | Review elevated collaboration and connected-time exposure, group differences and exploratory associations without diagnosing burnout. |
 | [External Collaboration Patterns](person-query/external-collaboration.md) | Report participation, intensity and functional trends, with external counterpart views only when suitable data are supplied. |
-| [Exposure-outcome analysis and causal diagnostics](person-query/causal-diagnostics.md) | Assess actual outcome frequency, coverage and design before running compatible panel diagnostics. Allows a selected metric or organisational outcome, with R/Python guidance. Complements the fixed-treatment Copilot Causal Toolkit. |
+| [Preliminary causal diagnostics](person-query/causal-diagnostics.md) | Investigate two measures with the supported M1/M2/M3/P1 checks. Assess selection and decide whether further causal analysis is warranted. For the fixed Copilot usage workflow, see the [Copilot Causal Toolkit](copilot-adoption/copilot-causal-toolkit.md). |
 
 ### Query dashboards
 
