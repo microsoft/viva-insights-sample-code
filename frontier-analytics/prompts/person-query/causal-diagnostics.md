@@ -1,9 +1,10 @@
-# Person Query: exposure-outcome analysis and causal diagnostics
+# Person Query: preliminary causal diagnostics
 
 ## Purpose
 
-Assess whether a Person Query and a selected outcome can support the proposed
-analysis, then run compatible diagnostics and produce an evidence-led report.
+Explore whether a relationship between two measures warrants further causal
+investigation. For example, when people spend more time in meetings, do they
+also do more after-hours work the following week?
 
 ## Audience
 
@@ -46,8 +47,8 @@ two-column evidence summaries, explicit variables and expandable technical detai
 ## Prompt
 
 ```text
-Help me assess and analyse an exposure-outcome relationship in a Viva Insights
-Person Query. Start in readiness mode and ask for missing input locations,
+Use preliminary causal diagnostics to investigate [exposure] and [outcome]
+in my Viva Insights Person Query. Start with readiness and ask for missing input locations,
 R/Python preference, question, population and selected variable definitions.
 If a local sample-code checkout is available, read
 frontier-analytics/skills/viva-insights-causal-analysis/SKILL.md and its required
@@ -73,11 +74,26 @@ Do not treat an annual score or quarterly total repeated on weekly rows as a
 weekly outcome. Require actual measurement grain and a defensible exposure
 window. Reject ambiguous joins and mechanical exposure-derived outcomes.
 
-Propose the primary contrast, estimator, controls and only those diagnostics
-the data supports. Within-person, prior-outcome and timing-placebo models are
-not mandatory. A permutation test needs an explicit exchangeability argument.
+For random assignment, a phased rollout or another quasi-experimental design,
+return a design-specific plan for approval and stop here. Do not fit models
+or generate an analysis report on this route.
+Otherwise propose the primary contrast, estimator and baseline controls.
+Confirm material design choices with me before fitting models. By default,
+run every check below that the data and design support. Explain the question
+each check answers in plain language and give a reason for every omission.
+M1: Compare people with different exposure levels.
+M2: Compare the same people over time if exposure varies and outcomes repeat.
+M3: Adjust for genuinely earlier outcomes and relevant exposure history.
+P1: Test whether later exposure predicts an earlier, non-overlapping outcome.
+Where possible, compare future adopters with an appropriate untreated group
+before adoption to assess selection separately from the M1/M2/M3/P1 suite.
+A strong P1 association is a warning about temporal ordering, selection or
+reverse causality. A null P1 is inconclusive and does not rule out confounding.
+A permutation test needs an explicit exchangeability argument.
 Do not scan arbitrary metric pairs or report only significant results.
-Confirm material design choices with me before fitting models.
+Explain remaining threats and whether a more
+advanced design is warranted. Stop at that recommendation. Do not switch
+automatically to DML, a causal forest or the Copilot Causal Toolkit.
 
 Use at least 10 distinct people in published groups, or the stricter applicable
 organisational requirement. Do not publish person-level scores, identifiers or

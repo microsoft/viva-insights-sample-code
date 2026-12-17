@@ -1,5 +1,27 @@
 # Choosing comparisons and inference
 
+## Choose the analysis mode
+
+For **preliminary causal diagnostics**, use the observational diagnostic suite below.
+Record each comparison's population, timing and limitations. If exposure
+and outcome overlap mechanically, redefine the contrast before proceeding.
+
+For **advanced causal estimation**, propose the contrast, population, timing,
+assignment mechanism, comparison group, identifying assumptions, baseline
+controls, overlap, dependence, inference, sensitivity checks and implementation.
+Identify blockers and seek approval before fitting. Choose by design and question:
+
+| Question or design | What to propose |
+|---|---|
+| Randomised access | Estimate the effect of assignment. Account for noncompliance and the unit of randomisation. |
+| Phased rollout or policy change | Check rollout timing, comparison groups, anticipation and pre-trends before proposing an event study or difference-in-differences. |
+| Average effect with plausible adjustment for measured confounders | Consider double machine learning (DML), for example LinearDML if the effect model fits the contrast. Specify how cross-fitting keeps dependent observations together. |
+| How effects vary by baseline characteristics | Consider CausalForestDML only with credible adjustment and enough comparable observations across exposure levels within subgroups. Pre-specify modifiers and address uncertainty, multiplicity and validation of exploratory findings. |
+
+If important confounders are missing or exposure groups lack overlap, explain
+what data or design would help. A larger sample, a null placebo or agreement
+across models cannot resolve these problems.
+
 ## Define the contrast
 
 State the exposure change, outcome window and target population in one sentence.
@@ -22,20 +44,27 @@ period. Averaging repeated values fixes aggregation but does not establish
 temporal order. See the variable suitability table in the
 [Person Query contract](person-query-contract.md).
 
-## Observational menu
+## Observational diagnostic suite
 
-| Label | Question | Required support and caveat |
+After the analyst confirms the design, run every comparison the data and
+design support by default. Explain each omission. No check has to pass before
+another can run. For readiness-only requests, assess feasibility without fitting.
+
+Adapt these questions to the analyst's measures and time windows:
+
+| Check | Example: Copilot usage and after-hours work | Required support and caveat |
 |---|---|---|
-| M1 | Do people with different exposure have different outcomes? | Justified population/adjustments, vulnerable to stable and changing confounding |
-| M2 | Does the same person's outcome change with their exposure? | Multiple actual measurement periods and within-person variation, time-varying confounding remains |
-| M3 | Does the association persist after accounting for earlier outcomes/exposure? | Genuine baseline measurement, no future information, history may change the estimand |
-| P1 | Is later exposure associated with an earlier outcome? | Non-overlapping, justified windows, persistence/anticipation/reverse causality need interpretation |
+| M1: Between-person | Do people who use Copilot more tend to spend less time working after hours? | Exposure varies across people. Justify the population and adjustments. Stable and changing confounders can affect the comparison. |
+| M2: Within-person | In weeks when someone uses Copilot more than usual, do they spend less time working after hours than usual? | Outcomes are measured repeatedly and exposure varies within people. Time-varying confounding remains possible. |
+| M3: Prior-outcome adjustment | Does the association persist after accounting for previous after-hours work and relevant Copilot usage history? | Use genuine baseline measurements and no future information. Adjusting for history may change the estimand. |
+| P1: Timing placebo | Does future Copilot usage also predict earlier after-hours work? | Use justified, non-overlapping windows. Investigate persistence, anticipation and reverse causality. |
 
 Use exact model-specific fields and samples. Calendar fixed effects remove
 common additive shocks in a linear model, not every seasonal or organisational
 difference. A static outcome repeated across rows is not suitable for M2.
 Lagged outcomes in short fixed-effects panels can introduce dynamic panel bias.
-These labels are optional, not a required four-model checklist.
+Even if M1 to M3 agree, a strong P1 association raises doubts about the
+direction of the relationship. It cannot establish reverse causality on its own.
 
 Fixed effects do not diagnose stable selection they difference out. Baseline
 comparisons of future adopters and appropriate untreated units can address that
@@ -160,3 +189,8 @@ identification and provenance separately. Do not equate a p-value with the
 probability of no effect, or a non-significant estimate with equivalence.
 More external collaboration is not necessarily more sales, and less after-hours
 activity is not a measured reduction in burnout.
+
+Reports must be accessible as well as technically complete. Follow
+[Reporting and verification](report-and-verification.md): use semantic headings
+and tables, keyboard-operable interactions, accessible names/descriptions and
+visible explanations; do not convey meaning through colour or hover-only text.

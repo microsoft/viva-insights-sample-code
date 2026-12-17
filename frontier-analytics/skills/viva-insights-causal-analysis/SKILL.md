@@ -2,17 +2,19 @@
 name: viva-insights-causal-analysis
 description: >
   Assess and analyse exposure-outcome relationships in Viva Insights Person
-  Query exports using design-first panel diagnostics. Use when an analyst asks
-  whether a workplace behaviour, Copilot metric or intervention affects another
-  metric or a supplied organisational outcome, or requests within-person,
-  prior-outcome, placebo or sensitivity comparisons. Verify actual outcome
-  measurement frequency before using repeated organisational attributes as
-  panel outcomes. Supports R and Python guidance with bounded synthetic
-  examples. Do not use for routine descriptive dashboards, prediction-only
-  tasks, arbitrary metric-pair scans or pipeline validation. An explicit request
-  for the existing Copilot Causal Toolkit follows that toolkit's workflow.
+  Query exports. Use for preliminary causal diagnostics (the M1/M2/M3/P1
+  diagnostic suite), advanced causal estimation planning including CausalForestDML, or when
+  an analyst asks whether a workplace behaviour, Copilot metric or intervention
+  affects another metric or a supplied organisational outcome, or requests
+  within-person, prior-outcome, placebo or sensitivity comparisons. Verify
+  actual outcome measurement frequency before using repeated organisational
+  attributes as panel outcomes. Supports R and Python guidance with bounded
+  synthetic examples. Do not use for routine descriptive dashboards,
+  prediction-only tasks, arbitrary metric-pair scans or pipeline validation. An
+  explicit request for the existing Copilot Causal Toolkit follows that
+  toolkit's workflow.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Person Query analysis and causal diagnostics
@@ -46,12 +48,41 @@ No private services, personal skills, telemetry or credentials are required.
 Do not install packages, clone repositories, publish reports or send data
 elsewhere without the user's approval.
 
+## Choose the route
+
+For readiness or discussion only, assess feasibility without fitting models.
+For an explicit **Copilot Causal Toolkit** request, follow [Routing boundaries](#routing-boundaries).
+Mentioning Copilot usage alone does not select the toolkit.
+
+### Mode 1: Preliminary causal diagnostics
+
+Default for observational questions such as "Does meeting load affect
+after-hours work?" Once the user confirms material design choices, run all
+checks in the [diagnostic suite](reference/design-and-inference.md#observational-diagnostic-suite)
+that the data and design support: between-person (M1), within-person (M2),
+prior-outcome adjustment (M3) and timing placebo (P1). Explain why each
+omitted check is unavailable or inappropriate. Check baseline selection
+separately where possible. Report associations, remaining threats and the
+evidence needed next. No combination of results triggers DML.
+
+### Mode 2: Advanced causal estimation
+
+Use this planning route for explicit advanced requests, experiments and
+quasi-experimental designs. They can skip the observational diagnostic suite.
+After Mode 1, recommend this route only if the decision needs an effect
+estimate and a credible design looks feasible. Otherwise describe the missing
+evidence. For a diagnostics-only request, stop at the recommendation.
+
+Complete steps 1 and 2, then return the [design plan](reference/design-and-inference.md#choose-the-analysis-mode)
+for approval. Do not automatically fit an advanced model. Approval alone
+does not establish identification or supply an implementation.
+
 ## Workflow
 
-### 1. Scope the question and choose a mode
+### 1. Scope the question and collect inputs
 
 For discussion or readiness requests, return an assessment without fitting
-models. For execution, recover supplied choices before asking for:
+models. For either mode, recover supplied choices before asking for:
 
 - Local input files, R/Python preference and output location.
 - Audience, decision and proposed exposure-outcome contrast.
@@ -92,19 +123,21 @@ the eligible denominator, and record the reason for every sample restriction.
 ### 3. Select compatible comparisons and inference
 
 Read [Design and inference](reference/design-and-inference.md).
-Choose the primary model and compatible diagnostics rather than automatically
-running every M1/M2/M3/P1 model. A static organisational outcome needs a
-person-level outcome design, not weekly replication.
+Assess the data and timing requirements for each check independently. A static organisational
+outcome needs a person-level outcome design, not weekly replication. Advanced
+estimation remains a proposed design until approved.
 
 Record literal variables, formula, exposure contrast, outcome window, estimation
 sample and identifying assumptions. Use maintained statistical packages for
 real-data estimation, checking convergence, support, separation and exclusions.
 Do not reuse the synthetic runner as a validated real-data adapter.
 
-**Gate:** a causal claim requires an identifying design and explicit assumptions.
-Otherwise proceed only with an agreed observational association. A missing
-design-specific inference implementation blocks that inferential claim, not a
-clearly labelled descriptive summary.
+**Gate:** data incompatibility can make a particular comparison unavailable,
+but diagnostic findings have no pass threshold and cannot certify a causal
+claim. A causal estimate requires an approved identifying design and explicit
+assumptions. Otherwise report only a clearly labelled observational
+association. A missing design-specific inference implementation blocks that
+inferential claim, not a clearly labelled descriptive summary.
 
 ### 4. Challenge the finding
 
@@ -114,8 +147,9 @@ different estimands from contradictory evidence.
 
 Check controls for post-exposure measurement, mechanical overlap and leakage.
 Report unperformed diagnostics as unavailable, with reasons. Do not select the
-most favourable p-value or subgroup. A non-significant placebo does not rule
-out confounding.
+most favourable p-value or subgroup. A strong P1 association calls for
+investigation of timing, persistence, selection or reverse causality.
+A non-significant placebo does not rule out confounding.
 
 **Output:** model results and an evidence table separating support, conflicts,
 unavailable checks and unresolved provenance.
@@ -127,10 +161,11 @@ Return the readiness assessment alone if blocked. After a supported analysis,
 generate reproducible scripts, audit/results records and a self-contained HTML
 report unless another format is requested.
 
-Preserve technical detail through disclosure panels. Show plain-language
-questions, exact variables, model-labelled results, two-column evidence bullets,
-visible caveats and hover/focus/tap definitions. Generate standalone and combined
-reports from shared content.
+Preserve technical detail through disclosure panels. Introduce each check
+with the question it answers in plain language. Show exact variables,
+model-labelled results, two-column evidence bullets, visible caveats and
+hover/focus/tap definitions. Generate standalone and combined reports from
+shared content.
 
 **Gate:** verify numerical consistency, privacy, offline packaging and browser
 behaviour separately. If visual verification cannot run, report it as unverified.
@@ -146,7 +181,10 @@ The user reviews the claim and disclosure boundaries before external sharing.
   documented notebooks and prescribed treatment. See the repository's
   [toolkit prompt](../../prompts/copilot-adoption/copilot-causal-toolkit.md) when
   working from a checkout. For an installed-only skill, locate that prompt in
-  `repo_root` first. Do not modify its helpers or generalise its treatment silently.
+  `repo_root` first. Its fixed `Total_Copilot_actions_taken` treatment and
+  workflow remain separate: do not substitute another exposure, generalise the
+  treatment, or modify its helpers silently. This skill's modes do not wrap or
+  replace that explicit toolkit request.
 - For DML, difference-in-differences, event studies, IV or discontinuity requests,
   propose the necessary design-specific plan. V1 does not automatically execute
   those designs or endorse existing example implementations without inspection.
