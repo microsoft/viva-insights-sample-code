@@ -294,6 +294,7 @@ reference_files <- function(cfg) {
   utility <- file.path(cfg$repo_root, "examples", "utility-r")
   if (cfg$report == "github") {
     relative <- c("github-copilot-developer-productivity-simulation.Rmd",
+                  "github-copilot-developer-productivity-navigation.js",
                   "github-developer-experience-helpers.R",
                   "copilot-super-panel-helpers.R",
                   file.path("_data", c(

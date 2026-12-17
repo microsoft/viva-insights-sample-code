@@ -240,22 +240,27 @@ shared population, so cross-query joins are meaningful exactly as they would be 
 tenant. The CSVs are ordinary readable files with no zip dependency. The generated HTML
 embeds its charts, styles and scripts, and embeds no person identifiers or local paths.
 
-### The rendered HTML is excluded from CodeQL
+### CodeQL scope for generated reports
 
-Because the rendered reports are self-contained, `rmarkdown` inlines vendored
-third-party JavaScript into each one — minified Bootstrap 3, the jQuery
-`stickyTableHeaders` plugin and flexdashboard's own bundle. CodeQL raises DOM-XSS
-alerts inside that vendored code. None of it is written here, flexdashboard 0.6.3
-still ships Bootstrap 3 so there is no upgrade path, and editing minified vendor code
-inside a generated file would be discarded on the next render.
+Self-contained reports embed copies of third-party JavaScript. The
+[CodeQL configuration](../../.github/codeql/codeql-config.yml) lists specific
+rendered files to avoid repeating findings across copies of the same libraries.
+It leaves new HTML files in scope by default. Review bundled dependencies when
+updating the reports. Excluding an output does not fix its dependencies.
 
-`.github/codeql/codeql-config.yml` therefore scopes CodeQL away from
-`examples/**/*.html`. Only the generated build artifacts are out of scope: the
-authored sources that produce them (`.Rmd`, `.R`), the authored JavaScript under
-`assets/js/` and `scripts/`, and the Jekyll templates all remain scanned. The config
-becomes active only when the repository property `github-codeql-config-file` is set
-to `.github/codeql/codeql-config.yml`; the repository uses CodeQL default setup, so
-no `.github/workflows/codeql.yml` should be added.
+Keep authored JavaScript in standalone source files. For example, the Developer
+Experience report embeds [its navigation script](github-copilot-developer-productivity-navigation.js)
+when rendered, so the report still works offline and CodeQL can analyse the source.
+
+**Maintainers:** Merging this file alone does not activate it. For GitHub default
+setup, check the [repository property](https://docs.github.com/code-security/concepts/code-scanning/repository-properties)
+`github-codeql-config-file` with a repository administrator. It should reference
+`.github/codeql/codeql-config.yml`. Check for an organisation-managed configuration
+before making changes. After the next successful JavaScript analysis on `main`,
+verify that the run used this configuration and review the results against
+[issue #18](https://github.com/microsoft/viva-insights-sample-code/issues/18).
+
+### Regenerate the reports
 
 Regenerate everything with:
 

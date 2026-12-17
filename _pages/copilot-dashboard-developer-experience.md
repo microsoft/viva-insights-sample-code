@@ -53,7 +53,7 @@ The report does not use Agent exports or `M365SpendingPolicyMetaData.csv`. For q
 
 Install [R](https://cran.r-project.org/), [Git](https://git-scm.com/) and [Pandoc](https://pandoc.org/installing.html), or use Pandoc bundled with RStudio. Ensure `Rscript` and `git` are available in PowerShell.
 
-Clone the whole repository to retain the source Rmd, `github-developer-experience-helpers.R`, `copilot-super-panel-helpers.R`, fixtures and runner:
+Clone the whole repository to retain the source Rmd, `github-copilot-developer-productivity-navigation.js`, `github-developer-experience-helpers.R`, `copilot-super-panel-helpers.R`, fixtures and runner:
 
 ```powershell
 git clone https://github.com/microsoft/viva-insights-sample-code.git

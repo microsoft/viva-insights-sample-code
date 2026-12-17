@@ -306,13 +306,16 @@ test("all linked HR margins and one-contributor service totals are withheld", {
             all(grepl("unavailable", adversarial$product_summary[["Credits / developer / week (mean)"]])))
   if (exists("cli") && "--render-demos" %in% cli) {
     for (name in c("github-copilot-developer-productivity-simulation.Rmd",
+                   "github-copilot-developer-productivity-navigation.js",
                    "github-developer-experience-helpers.R"))
       file.copy(file.path(utility, name), file.path(copy, name), overwrite = TRUE)
     html <- rmarkdown::render(file.path(copy, "github-copilot-developer-productivity-simulation.Rmd"),
                              output_file = "adversarial-publication.html", quiet = TRUE)
     text <- readLines(html, warn = FALSE)
+    navigation <- readLines(file.path(copy, "github-copilot-developer-productivity-navigation.js"))
     stopifnot(!any(grepl("PrivacyRoleA|PrivacyRoleB|9,876,543|9876543|8765432|8,765,432", text)),
-              any(grepl("Unavailable: independent coverage", text, fixed = TRUE)))
+              any(grepl("Unavailable: independent coverage", text, fixed = TRUE)),
+              grepl(paste(navigation, collapse = "\n"), paste(text, collapse = "\n"), fixed = TRUE))
   }
 })
 test("reuse guidance rejects old coverage equality and real-adapter promises", {
