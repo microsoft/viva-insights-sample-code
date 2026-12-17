@@ -3,7 +3,7 @@ name: viva-insights-causal-analysis
 description: >
   Assess and analyse exposure-outcome relationships in Viva Insights Person
   Query exports. Use for preliminary causal diagnostics (the M1/M2/M3/P1
-  ladder), advanced causal estimation planning including CausalForestDML, or when
+  diagnostic suite), advanced causal estimation planning including CausalForestDML, or when
   an analyst asks whether a workplace behaviour, Copilot metric or intervention
   affects another metric or a supplied organisational outcome, or requests
   within-person, prior-outcome, placebo or sensitivity comparisons. Verify
@@ -57,16 +57,18 @@ Mentioning Copilot usage alone does not select the toolkit.
 ### Mode 1: Preliminary causal diagnostics
 
 Default for observational questions such as "Does meeting load affect
-after-hours work?" Check which [comparisons](reference/design-and-inference.md#observational-menu)
-the data support: between people (M1), within people (M2), adjusting for prior
-outcomes (M3) and a timing placebo (P1). Explain any omissions. Check baseline
-selection separately where possible. Report associations, remaining threats
-and the evidence needed next. No combination of results triggers DML.
+after-hours work?" Once the user confirms material design choices, run all
+checks in the [diagnostic suite](reference/design-and-inference.md#observational-diagnostic-suite)
+that the data and design support: between-person (M1), within-person (M2),
+prior-outcome adjustment (M3) and timing placebo (P1). Explain why each
+omitted check is unavailable or inappropriate. Check baseline selection
+separately where possible. Report associations, remaining threats and the
+evidence needed next. No combination of results triggers DML.
 
 ### Mode 2: Advanced causal estimation
 
 Use this planning route for explicit advanced requests, experiments and
-quasi-experimental designs. They need not run the observational ladder first.
+quasi-experimental designs. They can skip the observational diagnostic suite.
 After Mode 1, recommend this route only if the decision needs an effect
 estimate and a credible design looks feasible. Otherwise describe the missing
 evidence. For a diagnostics-only request, stop at the recommendation.
@@ -121,10 +123,9 @@ the eligible denominator, and record the reason for every sample restriction.
 ### 3. Select compatible comparisons and inference
 
 Read [Design and inference](reference/design-and-inference.md).
-In diagnostic mode, select only comparisons that meet their data and timing
-requirements; do not automatically run every M1/M2/M3/P1 model. A static
-organisational outcome needs a person-level outcome design, not weekly
-replication. Advanced estimation remains a proposed design until approved.
+Assess the data and timing requirements for each check independently. A static organisational
+outcome needs a person-level outcome design, not weekly replication. Advanced
+estimation remains a proposed design until approved.
 
 Record literal variables, formula, exposure contrast, outcome window, estimation
 sample and identifying assumptions. Use maintained statistical packages for
@@ -146,8 +147,9 @@ different estimands from contradictory evidence.
 
 Check controls for post-exposure measurement, mechanical overlap and leakage.
 Report unperformed diagnostics as unavailable, with reasons. Do not select the
-most favourable p-value or subgroup. A non-significant placebo does not rule
-out confounding.
+most favourable p-value or subgroup. A strong P1 association calls for
+investigation of timing, persistence, selection or reverse causality.
+A non-significant placebo does not rule out confounding.
 
 **Output:** model results and an evidence table separating support, conflicts,
 unavailable checks and unresolved provenance.
@@ -159,10 +161,11 @@ Return the readiness assessment alone if blocked. After a supported analysis,
 generate reproducible scripts, audit/results records and a self-contained HTML
 report unless another format is requested.
 
-Preserve technical detail through disclosure panels. Show plain-language
-questions, exact variables, model-labelled results, two-column evidence bullets,
-visible caveats and hover/focus/tap definitions. Generate standalone and combined
-reports from shared content.
+Preserve technical detail through disclosure panels. Introduce each check
+with the question it answers in plain language. Show exact variables,
+model-labelled results, two-column evidence bullets, visible caveats and
+hover/focus/tap definitions. Generate standalone and combined reports from
+shared content.
 
 **Gate:** verify numerical consistency, privacy, offline packaging and browser
 behaviour separately. If visual verification cannot run, report it as unverified.

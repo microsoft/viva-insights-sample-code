@@ -103,7 +103,7 @@
       text: >-
         In GitHub Copilot CLI, run `/skills reload` and then `/skills info viva-insights-causal-analysis`.
         For another agent, change `--agent` in the install commands and restart the agent.
-  prompt: Use viva-insights-causal-analysis for preliminary causal diagnostics. Is meeting time associated with after-hours work the following week? Check which of M1, M2, M3 and P1 apply, assess selection where possible and explain whether further analysis is warranted. Stop before advanced estimation.
+  prompt: Use viva-insights-causal-analysis for preliminary causal diagnostics. Is meeting time associated with after-hours work the following week? Confirm the design with me, then run all supported M1, M2, M3 and P1 checks. Explain any omissions, assess selection where possible and explain whether further analysis is warranted. Stop before advanced estimation.
   prompt_note: Substitute your measures and time windows. For advanced methods, ask for a design plan. Name the Copilot Causal Toolkit only if you want its specific Copilot usage workflow.
   questions:
     - Is my outcome measured often enough to support a within-person comparison?

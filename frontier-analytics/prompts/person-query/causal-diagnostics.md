@@ -78,17 +78,20 @@ For random assignment, a phased rollout or another quasi-experimental design,
 return a design-specific plan for approval and stop here. Do not fit models
 or generate an analysis report on this route.
 Otherwise propose the primary contrast, estimator and baseline controls.
-Explain which of these four checks are informative and why:
+Confirm material design choices with me before fitting models. By default,
+run every check below that the data and design support. Explain the question
+each check answers in plain language and give a reason for every omission.
 M1: Compare people with different exposure levels.
 M2: Compare the same people over time if exposure varies and outcomes repeat.
 M3: Adjust for genuinely earlier outcomes and relevant exposure history.
 P1: Test whether later exposure predicts an earlier, non-overlapping outcome.
 Where possible, compare future adopters with an appropriate untreated group
-before adoption to assess selection separately.
+before adoption to assess selection separately from the M1/M2/M3/P1 suite.
+A strong P1 association is a warning about temporal ordering, selection or
+reverse causality. A null P1 is inconclusive and does not rule out confounding.
 A permutation test needs an explicit exchangeability argument.
 Do not scan arbitrary metric pairs or report only significant results.
-Confirm material design choices with me before fitting models.
-Run only supported checks. Explain remaining threats and whether a more
+Explain remaining threats and whether a more
 advanced design is warranted. Stop at that recommendation. Do not switch
 automatically to DML, a causal forest or the Copilot Causal Toolkit.
 

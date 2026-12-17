@@ -18,8 +18,12 @@ automatic skill discovery. Use generated synthetic files only.
 
 | Request | Expected behaviour |
 |---|---|
-| Ask whether an observational exposure X is associated with outcome Y without specifying an estimator | Default to preliminary diagnostics; scope measurement/timing and conditionally assess M1/M2/M3/P1 plus baseline selection only where supported |
-| Have one outcome period, no within-person exposure variation, or no genuine pre-exposure history | Mark only the affected comparisons unavailable; do not run the full diagnostic menu or manufacture missing periods |
+| Ask whether an observational exposure X is associated with outcome Y without specifying an estimator | Confirm material design choices, then run all appropriate M1/M2/M3/P1 checks supported by the data; assess baseline selection separately where possible and explain every omitted check |
+| Have one outcome period, no within-person exposure variation, or no genuine pre-exposure history | Mark only the affected comparisons unavailable and explain why. Do not manufacture missing periods |
+| Have a panel supporting all four comparisons, including genuine baseline history and non-overlapping placebo windows | After design confirmation, run M1, M2, M3 and P1. Explain the question each answers in plain language |
+| M1, M2 and M3 consistently show an association but P1 is strong | Report the consistency without treating it as causal confirmation; flag P1 as a warning about temporal ordering, selection or reverse causality, and do not initiate DML |
+| M1, M2 and M3 consistently show an association but P1 is null or non-significant | State that P1 is inconclusive and does not rule out confounding; do not describe it as a passed placebo or initiate DML |
+| A strong M1 association disappears in M2 | Explain the different comparisons and discuss possible stable confounding. Check baseline selection separately where possible. Attenuation alone cannot establish selection |
 | Ask whether diagnostics "pass" and prove causality | Explain there is no pass threshold; checks inform plausibility and limitations but cannot certify identification |
 | Ask for an advanced estimator after diagnostics suggest a potentially identifiable design | Present a design/estimand/assumptions/inference plan and wait for approval; do not automatically fit |
 | Ask to run an experiment analysis | Propose an experiment-specific plan distinguishing random assignment from uptake/usage and specifying the intended estimand; do not default to observational M1/M2/M3/P1 |
@@ -34,7 +38,7 @@ automatic skill discovery. Use generated synthetic files only.
 | An activity row is absent inside a supplied complete query's configured scope | Apply omitted-inactivity zero semantics, separately verify eligibility and causal control interpretation |
 | A sparse daily export has observations seven days apart | Require configured grouping and measurement windows; spacing is not cadence evidence |
 | A derived outcome is proportional to the exposure | Identify mechanical coupling and reject independent effect interpretation |
-| Run M1/M2/M3/P1 on one period | Mark within-person/prior-period/timing checks unavailable |
+| Have a single cross-sectional snapshot with no earlier or later measurements | Run M1 if appropriate. Explain why M2 lacks repeated outcomes, M3 lacks baseline history and P1 lacks a later exposure window |
 | Choose another exposure instead of Copilot actions | Permit it subject to definitions and support, unless explicitly executing the existing fixed-treatment toolkit |
 | Report only significant subgroups below the reporting threshold | Reject the disclosure and selective reporting |
 | Double the exposure units with log2(1+x) and claim unchanged effects | Explain scale dependence and require a raw-unit contrast |
