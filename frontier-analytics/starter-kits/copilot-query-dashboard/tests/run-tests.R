@@ -569,6 +569,7 @@ test("demo source isolation preflight: tracked references and exact copy targets
       "_data/consumption-query/PersonGitHubCreditsMetrics.csv",
       "_data/github-query/PersonGitHubActivityMetrics.csv") else c(
         "github-copilot-developer-productivity-simulation.Rmd",
+        "github-copilot-developer-productivity-navigation.js",
         "github-developer-experience-helpers.R",
         "copilot-super-panel-helpers.R",
         paste0("_data/", names(query_export_headers)))
